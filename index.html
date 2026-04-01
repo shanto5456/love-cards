@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Me?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('https://i.pinimg.com/originals/a0/62/11/a062118338787019803f27471804791e.jpg') no-repeat center center/cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+            position: relative;
+        }
+
+        .cat-img {
+            width: 180px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 24px;
+            margin: 15px 0;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff8fa3;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #ff4d6d;
+            color: white;
+            position: absolute;
+            transition: 0.1s ease-out;
+        }
+
+        /* Loading Screen */
+        #loadingScreen {
+            display: none;
+        }
+
+        .loading-bar {
+            width: 100%;
+            height: 15px;
+            background: #eee;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background: #ff4d6d;
+            animation: fillBar 3s forwards;
+        }
+
+        @keyframes fillBar {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* Success Screen */
+        #successScreen {
+            display: none;
+        }
+
+        .heart {
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: beat 0.5s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <img src="https://media.tenor.com/IC92S6RBy0IAAAAi/mochi-cat.gif" class="cat-img" alt="Cute Cat">
+        <h2>Do you love me 🫶 ?</h2>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="startLoading()">Yes</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+        </div>
+    </div>
+
+    <div class="card" id="loadingScreen">
+        <img src="https://media.tenor.com/Xp8L_2N_R88AAAAi/bubu-dudu-bubu.gif" class="cat-img" alt="Loading Bear">
+        <h3 style="color: #555;">sending virtual hug</h3>
+        <div class="loading-bar"><div class="progress"></div></div>
+    </div>
+
+    <div class="card" id="successScreen">
+        <img src="https://media.tenor.com/pGZ9Sg_yY_AAAAAi/bubu-dudu-hug.gif" class="cat-img" alt="Hug">
+        <h2 style="color: #333;">I know you'll always love me <span class="heart">❤️</span><br>🥰</h2>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio><script>
+        const noBtn = document.getElementById('noBtn');
+        const mainCard = document.getElementById('mainCard');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const successScreen = document.getElementById('successScreen');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // No button move hobar logic
+        function moveNo() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 100);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 100);
+            
+            noBtn.style.left = Math.max(50, x) + 'px';
+            noBtn.style.top = Math.max(50, y) + 'px';
+        }
+
+        // Yes button click korle transition
+        function startLoading() {
+            mainCard.style.display = 'none';
+            loadingScreen.style.display = 'block';
+            bgMusic.play(); // Music start hobe
+
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+                successScreen.style.display = 'block';
+            }, 3000); // 3 second loading hobe
+        }
+    </script>
+</body>
+</html>
